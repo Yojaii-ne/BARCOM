@@ -1,9 +1,0 @@
-# Never reachable over HTTP: source, configuration or data, read only by PHP
-# from inside the application.
-#
-# Guarded, because a bare Require on a server without mod_authz_core is a
-# fatal configuration error rather than a no-op — and a fatal here would 403
-# the folder in a way that looks like a file-permission problem.
-<IfModule mod_authz_core.c>
-    Require all denied
-</IfModule>
