@@ -1,0 +1,48 @@
+OPTIONAL — clean URLs
+=====================
+
+BARCOM ships without a rewrite rule, on purpose. It routes on ?url= and works
+on any Apache, with or without mod_rewrite, with or without .htaccess being
+read. URLs look like:
+
+    localhost/barcom/public/index.php?url=employee/cases
+
+To get the tidier form instead:
+
+    localhost/barcom/public/employee/cases
+
+rename this file to ".htaccess" (no .txt), keeping it in this same public/
+folder, and reload the page. Nothing else changes — the application detects
+which form is in use and generates its links to match.
+
+WHY IT IS NOT ON BY DEFAULT
+---------------------------
+A rewrite rule cannot be written so that it is safe on every Apache:
+
+  * mod_rewrite is FORBIDDEN in any folder where Options FollowSymLinks and
+    SymLinksIfOwnerMatch are both off. Apache refuses the whole folder with
+    403 "You don't have permission to access this resource" — a permissions
+    message for a configuration mismatch, which sends people hunting through
+    file properties for a fault that is not there.
+
+  * Adding "Options +FollowSymLinks" fixes that, but the Options directive is
+    itself refused when AllowOverride omits Options, and Apache answers that
+    with 500.
+
+So the rule is safe on most servers and fatal on some, and which one you have
+is not visible until the site stops loading. A tidy URL is not worth that, so
+it is opt-in: if renaming this file breaks the page, delete it again and the
+site returns immediately.
+
+IF YOU WANT IT AND IT DOES NOT WORK
+-----------------------------------
+In C:\xampp\apache\conf\httpd.conf find the block for your htdocs folder and
+make sure it reads:
+
+    <Directory "C:/xampp/htdocs">
+        Options Indexes FollowSymLinks
+        AllowOverride All
+        Require all granted
+    </Directory>
+
+then restart Apache.

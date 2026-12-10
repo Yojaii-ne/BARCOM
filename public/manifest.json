@@ -1,0 +1,35 @@
+{
+  "id": "./index.php?url=landing",
+  "name": "BARCOM - Barangay Complaint Management System",
+  "short_name": "BARCOM",
+  "description": "File and track barangay complaints in Paliparan I, II and III, Dasmarinas City. For residents and barangay staff.",
+  "lang": "fil",
+  "dir": "ltr",
+  "start_url": "./index.php?url=landing",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#ffffff",
+  "theme_color": "#15653f",
+  "categories": ["government", "productivity", "utilities"],
+  "prefer_related_applications": false,
+  "icons": [
+    { "src": "images/pwa/icon-192.png",          "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "images/pwa/icon-512.png",          "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "images/pwa/icon-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "images/pwa/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "screenshots": [
+    { "src": "images/pwa/screenshot-wide.png",   "sizes": "1280x720", "type": "image/png", "form_factor": "wide",   "label": "BARCOM home page" },
+    { "src": "images/pwa/screenshot-narrow.png", "sizes": "540x1170", "type": "image/png", "form_factor": "narrow", "label": "BARCOM on a phone" }
+  ],
+  "shortcuts": [
+    { "name": "File a complaint", "short_name": "Mag-reklamo", "url": "./index.php?url=client/complaint/new",
+      "icons": [{ "src": "images/pwa/icon-192.png", "sizes": "192x192", "type": "image/png" }] },
+    { "name": "Track my complaints", "short_name": "Track", "url": "./index.php?url=client/track",
+      "icons": [{ "src": "images/pwa/icon-192.png", "sizes": "192x192", "type": "image/png" }] },
+    { "name": "Analytics", "short_name": "Analytics", "url": "./index.php?url=analytics",
+      "icons": [{ "src": "images/pwa/icon-192.png", "sizes": "192x192", "type": "image/png" }] }
+  ]
+}

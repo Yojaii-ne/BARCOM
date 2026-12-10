@@ -1,0 +1,14 @@
+{
+  "name": "barcom/barangay-complaint-management",
+  "description": "BARCOM — Barangay Complaint Management System for Dasmariñas, Cavite",
+  "type": "project",
+  "license": "proprietary",
+  "require": {
+    "php": ">=8.0",
+    "phpmailer/phpmailer": "^6.9"
+  },
+  "config": {
+    "optimize-autoloader": true,
+    "sort-packages": true
+  }
+}

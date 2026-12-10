@@ -1,0 +1,20 @@
+# The project root has nothing to serve. public/ is the real document root.
+#
+# ONE directive, and one that cannot refuse a request.
+#
+# This file caused "Forbidden / You don't have permission to access this
+# resource" more than once, each time because of a directive Apache would not
+# accept in this context — RewriteRule without FollowSymLinks, Require
+# without mod_authz_core, Options under a restrictive AllowOverride. None of
+# them are here now.
+#
+# DirectoryIndex comes from mod_dir, which every stock Apache loads, and is
+# permitted under AllowOverride Indexes, FileInfo and All alike. If even this
+# is ignored, Apache's own default already lists index.php and the site still
+# works.
+#
+# The folders above public/ are protected by their own .htaccess files, so a
+# directive refused in one of those takes only that folder with it, never the
+# whole site.
+
+DirectoryIndex index.php

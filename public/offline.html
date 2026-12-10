@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="fil">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#15653f">
+<title>Offline — BARCOM</title>
+<style>
+  :root { --green:#15653f; }
+  * { box-sizing:border-box; }
+  body { margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center; padding:16px;
+         background:#0f3d2a; font:16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; color:#111; }
+  .card { width:100%; max-width:420px; background:#fff; border-radius:16px; padding:28px 22px; text-align:center;
+          border-top:6px solid var(--green); box-shadow:0 18px 50px rgba(0,0,0,.3); }
+  img { width:96px; height:96px; object-fit:contain; }
+  h1 { margin:10px 0 6px; font-size:22px; }
+  p { margin:0 0 8px; color:#444; }
+  button { margin-top:12px; min-height:48px; width:100%; border:0; border-radius:8px; background:var(--green);
+           color:#fff; font:600 16px system-ui, sans-serif; cursor:pointer; }
+</style>
+</head>
+<body>
+  <div class="card">
+    <img src="images/barcom-logo-96.png" alt="BARCOM">
+    <h1>Walang internet</h1>
+    <p>Hindi maabot ang BARCOM ngayon. Suriin ang inyong koneksyon at subukan muli.</p>
+    <p style="font-size:14px">You're offline. Check your connection and try again.</p>
+    <button type="button" onclick="location.reload()">Subukan muli / Try again</button>
+  </div>
+</body>
+</html>
